@@ -1,12 +1,20 @@
-def can_start(state, has_fault, e_stop):
-    if state == "IDLE" and not has_fault and not e_stop:
-        return True
-    else:
-        return False
+TRANSITIONS = {
+    ("SHUTDOWN", "start"): "IDLE",
+    ("IDLE", "shutdown"): "SHUTDOWN",
+    ("IDLE", "start"): "RUNNING",
+    ("RUNNING", "pause"): "PAUSED",
+    ("PAUSED", "resume"): "RUNNING",
+    ("IDLE", "fault_detected"): "FAULT",
+    ("RUNNING", "fault_detected"): "FAULT",
+    ("FAULT", "reset"): "IDLE",
+    ("FAULT", "estop_pressed"): "EMERGENCY_STOP",
+    ("EMERGENCY_STOP", "estop_released"): "IDLE",
+}
 
 
-def start_cell(state, has_fault, e_stop):
-    if can_start(state, has_fault, e_stop):
-        return "RUNNING"
-    else:
-        return state
+def can_transition(state, event):
+    return (state, event) in TRANSITIONS
+
+
+def get_next_state(state, event):
+    return TRANSITIONS.get((state, event))
