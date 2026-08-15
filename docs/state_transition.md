@@ -70,7 +70,6 @@ EMERGENCY_STOP + estop_released → IDLE
 ### Not Allowed
 EMERGENCY_STOP + start
 FAULT + start
-RUNNING + start
 RUNNING + reset
 RUNNING + shutdown
 SHUTDOWN + fault_detected

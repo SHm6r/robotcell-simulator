@@ -54,6 +54,15 @@ def test_transition_idle_fault_detected():
     assert cell.state == "FAULT"
 
 
+def test_transition_running_fault_detected():
+    cell = CellController()
+
+    cell.transition("start")
+    cell.transition("fault_detected")
+
+    assert cell.state == "FAULT"
+
+
 def test_transition_fault_reset():
     cell = CellController()
 
@@ -72,7 +81,7 @@ def test_transition_fault_estop():
     assert cell.state == "EMERGENCY_STOP"
 
 
-def test_transition_fault_estop():
+def test_transition_fault_estop_rel():
     cell = CellController()
 
     cell.transition("fault_detected")
@@ -96,15 +105,6 @@ def test_transition_running_start_keeps_state():
     cell = CellController()
 
     cell.transition("start")
-    cell.transition("start") 
-
-    assert cell.state == "RUNNING"
-
-
-def test_transition_running_start_keeps_state():
-    cell = CellController()
-
-    cell.transition("start")
     cell.transition("reset") 
 
     assert cell.state == "RUNNING"
@@ -119,7 +119,7 @@ def test_transition_fault_start_keeps_state():
     assert cell.state == "FAULT"
 
 
-def test_transition_shutdown_fault_detected_keeps_state():
+def test_transition_shutdown_fault_detected_none():
     cell = CellController()
 
     cell.transition("shutdown")      
@@ -128,7 +128,7 @@ def test_transition_shutdown_fault_detected_keeps_state():
     assert cell.state == "SHUTDOWN"
 
 
-def test_transition_shutdown_fault_detected_keeps_state():
+def test_transition_shutdown_estop_cant_start():
     cell = CellController()
 
     cell.transition("fault_detected")      
