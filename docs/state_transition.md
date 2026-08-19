@@ -35,14 +35,37 @@ Included 목록에 있는 기능을 test 할 수 있는, 필요한 가상환경�
 - Database
 - Vision/AI
 
-# LIST : State, Event / Command, State Rule
-## State
+# LIST : Cell State, Product Stage, Event / Command, State Rule
+## Cell State
 IDLE
 RUNNING
 PAUSED
 FAULT
 EMERGENCY_STOP
 SHUTDOWN
+
+## Product Stage
+INFEED
+PRECHECK
+PRECHECK_DONE
+WAITING_PROCESS
+PROCESSING
+PROCESS_DONE
+OUTFEED
+FINAL_CHECK
+COMPLETE
+REJECTED
+
+## Product Location
+CONVEYOR1_INFEED
+SENSOR1
+PRECHECK_BOX
+PROCESS_BOX
+SENSOR3
+FINAL_CHECK_BOX
+COMPLETE_STATION
+COMPLETE_BOX
+STOP_BOX
 
 ## Event / Command
 start

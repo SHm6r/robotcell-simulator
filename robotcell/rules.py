@@ -9,6 +9,9 @@ TRANSITIONS = {
     ("FAULT", "reset"): "IDLE",
     ("FAULT", "estop_pressed"): "EMERGENCY_STOP",
     ("EMERGENCY_STOP", "estop_released"): "IDLE",
+
+    # Normal single-product cycle 정상 종료
+    ("RUNNING", "cycle_complete"): "IDLE",
 }
 
 
