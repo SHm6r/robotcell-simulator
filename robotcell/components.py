@@ -9,6 +9,7 @@ class ProductStage(Enum):
     PROCESSING = auto()
     PROCESS_DONE = auto()
     FINAL_CHECK = auto()
+    FINAL_CHECK_DONE = auto()
     COMPLETE = auto()
     REJECTED = auto()
 
@@ -28,6 +29,7 @@ class ProductLocation(Enum):
 class FaultCode(Enum):
     NONE = auto()
     SENSOR_TIMEOUT = auto()
+    ROBOT_ARM_MOVE_FAILED = auto()
 
 
 @dataclass

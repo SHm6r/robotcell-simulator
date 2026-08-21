@@ -139,7 +139,10 @@ class CellController:
             product,
             ProductLocation.PRECHECK_BOX,
         ):
-            return False
+            return self.enter_fault(
+                FaultCode.ROBOT_ARM_MOVE_FAILED,
+                "robot_arm",
+            )
 
         if not self.precheck_box.receive_product():
             return False
@@ -201,7 +204,10 @@ class CellController:
             product,
             ProductLocation.PROCESS_BOX,
         ):
-            return False
+            return self.enter_fault(
+                FaultCode.ROBOT_ARM_MOVE_FAILED,
+                "robot_arm",
+            )
 
         self.precheck_box.release_product()
 
@@ -255,7 +261,10 @@ class CellController:
             product,
             ProductLocation.SENSOR3,
         ):
-            return False
+            return self.enter_fault(
+                FaultCode.ROBOT_ARM_MOVE_FAILED,
+                "robot_arm",
+            )
 
         self.process_box.release_product()
 
@@ -316,6 +325,7 @@ class CellController:
 
         self.final_check_box.release_product()
 
+        product.stage = ProductStage.FINAL_CHECK_DONE
         product.location = ProductLocation.COMPLETE_STATION
 
         self.conveyor2.stop()
@@ -328,6 +338,9 @@ class CellController:
         if product is None:
             return False
 
+        if product.stage is not ProductStage.FINAL_CHECK_DONE:
+            return False
+
         if product.location is not ProductLocation.COMPLETE_STATION:
             return False
 
@@ -335,13 +348,15 @@ class CellController:
             product,
             ProductLocation.COMPLETE_BOX,
         ):
-            return False
+            return self.enter_fault(
+                FaultCode.ROBOT_ARM_MOVE_FAILED,
+                "robot_arm",
+            )
 
         product.stage = ProductStage.COMPLETE
 
         self.stop_all_conveyors()
         self.transition("cycle_complete")
-
         self.product = None
 
         return True
@@ -373,4 +388,10 @@ class CellController:
         return self.enter_fault(
         FaultCode.SENSOR_TIMEOUT,
         sensor_name,
+    )
+
+    def robot_arm_move_faild(self):
+        return self.enter_fault(
+        FaultCode.ROBOT_ARM_MOVE_FAILED,
+        "robot_arm",
     )

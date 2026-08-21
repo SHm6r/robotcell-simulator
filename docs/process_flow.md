@@ -48,6 +48,7 @@ run_final_check()
 - 최종 검사
 - Complete Station 이동
 - Conveyor2.stop()
+- final_check_done
               │
               ▼
 complete_cycle()
