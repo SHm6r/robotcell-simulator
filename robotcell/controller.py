@@ -7,6 +7,7 @@ from robotcell.components import (
     Conveyor,
     BoxStation,
     RobotArm,
+    FaultCode,
 )
 
 
@@ -27,6 +28,9 @@ class CellController:
         self.final_check_box = BoxStation("final_check_box")
 
         self.robot_arm = RobotArm()
+
+        self.fault_code = FaultCode.NONE
+        self.fault_source = None
 
     # -------------------------
     # Cell state
@@ -85,19 +89,8 @@ class CellController:
     # Normal Cycle
     # -------------------------
 
-    def load_product(self, product):
-        if self.product is not None:
-            return False
-
-        self.product = product
-        return True
-
-
-    def start_cycle(self):
+    def start(self):
         if self.state != "IDLE":
-            return False
-
-        if self.product is None:
             return False
 
         if not self.preflight_check():
@@ -105,11 +98,23 @@ class CellController:
             self.transition("fault_detected")
             return False
 
+        self.transition("start")
+        return True
+
+
+    def receive_product(self, product):
+        if self.state != "RUNNING":
+            return False
+
+        if self.product is not None:
+            return False
+
+        self.product = product
+
         if not self.conveyor1.start():
             self.transition("fault_detected")
             return False
 
-        self.transition("start")
         return True
 
     def on_sensor1_detected(self):
@@ -340,3 +345,32 @@ class CellController:
         self.product = None
 
         return True
+
+
+    def enter_fault(self, fault_code, source):
+        self.stop_all_conveyors()
+
+        self.fault_code = fault_code
+        self.fault_source = source
+
+        self.transition("fault_detected")
+
+        return False
+
+    def on_sensor_timeout(self, sensor_name):
+        if self.state != "RUNNING":
+            return False
+
+        if sensor_name != "sensor1":
+            return False
+
+        if self.product is None:
+            return False
+
+        if not self.conveyor1.running:
+            return False
+
+        return self.enter_fault(
+        FaultCode.SENSOR_TIMEOUT,
+        sensor_name,
+    )

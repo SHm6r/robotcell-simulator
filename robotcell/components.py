@@ -25,6 +25,11 @@ class ProductLocation(Enum):
     STOP_BOX = auto()
 
 
+class FaultCode(Enum):
+    NONE = auto()
+    SENSOR_TIMEOUT = auto()
+
+
 @dataclass
 class Product:
     product_id: int
